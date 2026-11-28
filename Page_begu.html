@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josefina Bedolla | Hair Studio Begu</title>
+
+<style>
+/* RESET GENERAL */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* HERO VIDEO */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 550px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+    max-width: 900px;
+}
+
+.logo-marca {
+    width: min(220px, 60vw);
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    margin-bottom: 15px;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    line-height: 1.1;
+}
+
+.hero p {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    margin-bottom: 30px;
+    color: #f0f0f0;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.boton {
+    display: inline-block;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    padding: 16px 38px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 18px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.boton:hover {
+    background: #20bd5a;
+    transform: translateY(-2px);
+}
+
+/* GALERÍA */
+.galeria {
+    background: #000;
+    padding: 80px 20px;
+    border-top: 1px solid #222;
+}
+
+.galeria h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 10px 5px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.slider::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    flex: 0 0 clamp(300px, 42%, 480px);
+    scroll-snap-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 700px;
+    border-radius: 25px; /* Ajusta este número (ej. 20px o 30px) para qué tan redondo lo quieres */
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.08);
+    transition: transform 0.3s ease;
+    display: block;
+}
+.slide img:hover {
+    transform: scale(1.02);
+}
+
+/* DIAGNÓSTICO / COTIZACIÓN */
+.diagnostico {
+    background: #000;
+    padding: 100px 25px;
+    text-align: center;
+    border-top: 1px solid #222;
+}
+
+.diagnostico h2 {
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.diagnostico p {
+    max-width: 800px;
+    margin: 0 auto 22px auto;
+    color: #d0d0d0;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.btn-diagnostico {
+    display: inline-block;
+    margin-top: 20px;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    padding: 18px 45px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.btn-diagnostico:hover {
+    background: #e8e8e8;
+    transform: translateY(-3px);
+}
+
+/* UBICACIÓN */
+.ubicacion {
+    background: #000;
+    border-top: 1px solid #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 100px 40px;
+    flex-wrap: wrap;
+}
+
+.mapa-columna {
+    flex: 1 1 420px;
+    min-width: min(100%, 300px);
+    max-width: 650px;
+}
+
+.mapa-columna iframe {
+    width: 100%;
+    height: 450px;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    display: block;
+}
+
+.info-columna {
+    flex: 1 1 320px;
+    min-width: min(100%, 280px);
+    max-width: 500px;
+    text-align: left;
+    color: #fff;
+}
+
+.subtitulo {
+    color: #999;
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    display: block;
+}
+
+.info-columna h2 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    margin: 12px 0 22px 0;
+    line-height: 1.1;
+}
+
+.direccion {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.texto-ubicacion {
+    color: #cfcfcf;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.btn-mapa {
+    display: inline-block;
+    text-decoration: none;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 16px 32px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.btn-mapa:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* REDES SOCIALES */
+.redes {
+    background: #000;
+    padding: 90px 20px 120px 20px;
+    text-align: center;
+    border-top: 1px solid #222;
+}
+
+.redes h2 {
+    color: #fff;
+    margin-bottom: 45px;
+    font-size: 2rem;
+    letter-spacing: 3px;
+}
+
+.iconos-sociales {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(35px, 8vw, 80px);
+    flex-wrap: wrap;
+}
+
+.iconos-sociales a {
+    display: inline-block;
+    transition: transform 0.3s;
+}
+
+.iconos-sociales a:hover {
+    transform: scale(1.1);
+}
+
+.iconos-sociales img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+}
+
+/* VISOR DE IMAGEN AMPLIADA */
+.visor {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    padding: 20px;
+}
+
+.visor img {
+    max-width: 92%;
+    max-height: 90%;
+    border-radius: 16px;
+    object-fit: contain;
+}
+
+.cerrar {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 48px;
+    color: #fff;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* WHATSAPP FLOTANTE */
+.float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    z-index: 9998;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s;
+}
+
+.float img {
+    width: 28px;
+    height: 28px;
+}
+
+.float:hover {
+    transform: scale(1.05);
+}
+
+/* AJUSTES PARA MÓVIL */
+@media (max-width: 768px) {
+    .slide {
+        flex: 0 0 90%;
+    }
+
+    .ubicacion {
+        padding: 70px 20px;
+        gap: 40px;
+    }
+
+    .mapa-columna iframe {
+        height: 320px;
+    }
+
+    .info-columna {
+        text-align: center;
+    }
+
+    .iconos-sociales img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .float span {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <video class="video-bg" autoplay muted loop playsinline>
+        <source src="imagenes/V1.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <img src="imagenes/logo-blanco.png" alt="Logo Josefina Bedolla" class="logo-marca">
+        <h1>Josefina Bedolla</h1>
+        <p>Especialistas en alisados, botox capilar y reconstrucción capilar</p>
+        <a
+            class="boton"
+            href="https://wa.me/524451596327?text=Hola%20Josefina,%20quiero%20información%20sobre%20un%20alisado."
+            target="_blank"
+            rel="noopener">
+            Agendar Cita
+        </a>
+    </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria">
+    <h2>Nuestros Resultados</h2>
+    <div class="slider" id="slider">
+        <div class="slide"><img src="imagenes/alisado1.jpeg" alt="Resultado de alisado capilar 1"></div>
+        <div class="slide"><img src="imagenes/alisado2.jpeg" alt="Resultado de alisado capilar 2"></div>
+        <div class="slide"><img src="imagenes/alisado3.jpeg" alt="Resultado de alisado capilar 3"></div>
+        <div class="slide"><img src="imagenes/alisado4.jpeg" alt="Resultado de alisado capilar 4"></div>
+        <div class="slide"><img src="imagenes/alisado5.jpeg" alt="Resultado de alisado capilar 5"></div>
+        <div class="slide"><img src="imagenes/alisado6.jpeg" alt="Resultado de alisado capilar 6"></div>
+        <div class="slide"><img src="imagenes/alisado7.jpeg" alt="Resultado de alisado capilar 7"></div>
+        <div class="slide"><img src="imagenes/alisado8.jpeg" alt="Resultado de alisado capilar 8"></div>
+        <div class="slide"><img src="imagenes/alisado9.jpeg" alt="Resultado de alisado capilar 9"></div>
+    </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section class="diagnostico">
+    <h2>COTIZA TU TRATAMIENTO</h2>
+    <p>
+        Cada cabello tiene necesidades diferentes. Antes de recomendar un tratamiento,
+        realizamos una valoración personalizada para identificar el procedimiento más
+        adecuado según el estado, largo, volumen e historial químico de tu cabello.
+    </p>
+    <p>
+        Envíanos fotografías de tu cabello por WhatsApp y recibe una orientación
+        profesional con el tratamiento recomendado, tiempo estimado de aplicación
+        y costo aproximado.
+    </p>
+    <a
+        class="btn-diagnostico"
+        href="https://api.whatsapp.com/send?phone=524451596327&text=Hola%20Josefina,%20me%20gustaría%20cotizar%20un%20tratamiento."
+        target="_blank"
+        rel="noopener">
+        SOLICITAR VALORACIÓN
+    </a>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="ubicacion">
+    <div class="mapa-columna">
+        <iframe
+            title="Ubicación de Hair Studio Begu"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3744.227318516103!2d-101.13859142565214!3d20.207872815468246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842cefbc965c5ae9%3A0xf05d385d7dbcc07e!2sHAIR%20STUDIO%20BEGU!5e0!3m2!1ses!2smx!4v1795879216094!5m2!1ses!2smx"
+            loading="lazy">
+        </iframe>
+    </div>
+
+    <div class="info-columna">
+        <span class="subtitulo">UBICACIÓN</span>
+        <h2>Hair Studio Begu</h2>
+        <p class="direccion">
+            Maclovio Herrera 55<br>
+            Antiguo de la Cruz Colorada<br>
+            Yuriria, Guanajuato
+        </p>
+        <p class="texto-ubicacion">
+            Te esperamos en un espacio diseñado para brindarte una experiencia profesional y personalizada.
+            Agenda tu cita y conoce el tratamiento ideal para tu tipo de cabello.
+        </p>
+        <a
+            class="btn-mapa"
+            href="https://maps.app.goo.gl/5T2x7BN7L1hJRNVp9"
+            target="_blank"
+            rel="noopener">
+            Abrir ubicación en Google Maps
+        </a>
+    </div>
+</section>
+
+<!-- REDES -->
+<section class="redes">
+    <h2>SÍGUENOS</h2>
+    <div class="iconos-sociales">
+        <a href="https://www.instagram.com/hairstudio_begu" target="_blank" rel="noopener" aria-label="Instagram">
+            <img src="imagenes/instagram-blanco.png" alt="Instagram Hair Studio Begu">
+        </a>
+        <a href="https://www.facebook.com/share/1EHZJDeVzf/" target="_blank" rel="noopener" aria-label="Facebook">
+            <img src="imagenes/facebook-blanco.png" alt="Facebook Hair Studio Begu">
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=524451596327" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <img src="imagenes/whatsapp-blanco.png" alt="WhatsApp Hair Studio Begu">
+        </a>
+    </div>
+</section>
+
+<!-- VISOR -->
+<div class="visor" id="visor">
+    <span class="cerrar" id="cerrarVisor">&times;</span>
+    <img id="imagenGrande" src="" alt="Vista ampliada">
+</div>
+
+<!-- WHATSAPP FLOTANTE -->
+<a
+    class="float"
+    href="https://api.whatsapp.com/send?phone=524451596327&text=Hola%20Josefina,%20quiero%20información%20sobre%20un%20alisado."
+    target="_blank"
+    rel="noopener">
+    <img src="https://cdn-icons-png.flaticon.com/512/220/220236.png" alt="WhatsApp">
+    <span>Solicitar información</span>
+</a>
+
+<script>
+// VISOR
+const imgs = document.querySelectorAll('.slide img');
+const visor = document.getElementById('visor');
+const imgGrande = document.getElementById('imagenGrande');
+const cerrar = document.getElementById('cerrarVisor');
+
+imgs.forEach(img => {
+    img.addEventListener('click', () => {
+        visor.style.display = 'flex';
+        imgGrande.src = img.src;
+        imgGrande.alt = img.alt;
+    });
+});
+
+cerrar.addEventListener('click', () => {
+    visor.style.display = 'none';
+});
+
+visor.addEventListener('click', (e) => {
+    if (e.target === visor) {
+        visor.style.display = 'none';
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && visor.style.display === 'flex') {
+        visor.style.display = 'none';
+    }
+});
+
+// CARRUSEL AUTOMÁTICO CON PAUSA AL INTERACTUAR
+const slider = document.getElementById('slider');
+const slides = document.querySelectorAll('.slide');
+let posicion = 0;
+let pausado = false;
+
+slider.addEventListener('mouseenter', () => pausado = true);
+slider.addEventListener('mouseleave', () => pausado = false);
+slider.addEventListener('touchstart', () => pausado = true, { passive: true });
+slider.addEventListener('touchend', () => {
+    setTimeout(() => pausado = false, 2000);
+});
+
+setInterval(() => {
+    if (pausado || slides.length === 0) return;
+
+    posicion = (posicion + 1) % slides.length;
+    slider.scrollTo({
+        left: slides[posicion].offsetLeft - slider.offsetLeft,
+        behavior: 'smooth'
+    });
+}, 3500);
+</script>
+
+</body>
+</html>
